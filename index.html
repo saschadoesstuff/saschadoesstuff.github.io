@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sascha's website</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-purple: #a855f7;
+            --neon-violet: #8b5cf6;
+            --neon-blue: #3b82f6;
+            --neon-cyan: #06ffa5;
+            --dark-bg: #0d1117;
+            --darker-bg: #010409;
+            --card-bg: rgba(13, 17, 23, 0.8);
+            --text-primary: #f0f6fc;
+            --text-secondary: #7d8590;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, var(--darker-bg), var(--dark-bg));
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 255, 165, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.3);
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: url('sascha_cartoon1.jpeg') center/cover;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(6, 255, 165, 0.5)); }
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-blue));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.5);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 255, 165, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 20px 40px rgba(6, 255, 165, 0.2);
+        }
+        
+        .project-card h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            border-color: var(--neon-violet);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+        
+        /* Blog */
+        .blog-posts {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .blog-post {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--neon-purple);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-post:hover {
+            transform: translateX(10px);
+            border-left-color: var(--neon-cyan);
+        }
+        
+        .blog-post h3 {
+            color: var(--neon-purple);
+            margin-bottom: 0.5rem;
+        }
+        
+        .blog-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(168, 85, 247, 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links a {
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 3rem 1rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            border-radius: 4px;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <nav>
+        <div class="nav-container">
+            <div class="logo">sascha</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>sascha</h1>
+            <p>Computer Science • Cyber Security </p>
+            <div style="margin: 1rem 0; font-family: 'Orbitron', monospace; font-size: 0.9rem; color: var(--neon-cyan); opacity: 0.8;">
+                <i>Rather than seeing what they want you to see, you've gotta open your brain to the possibilities!</i>
+            </div>
+            <a href="#projects" class="cta-button">काम • Explore My Work</a>
+        </div>
+    </section>
+    
+    <section id="projects" class="section">
+        <h2>परियोजनाओं • Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>An investigation into Botnet Security</h3>
+                <p>An research paper and active botnet simulation that explores the evolution and current threat landscape regarding botnets and their capabilities.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Python</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Docker</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Cyber Security</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <h3>3D Human Pose Estimation system</h3>
+                <p> A sensing-based system that aims to accurately estimate human body poses through the  identifcation of anatomical joints by using a deep learning Convolutional Neural Network
+                    model with a multi-frame point cloud representatio created from the wave frames of the mini-MMFI dataset of mmWave sensor data. </p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Sensors</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Python</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Machine Learning</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Intrusion Detection System application</h3>
+                <p>A low-level IDS app that sniffs packets efficiently using multithreading to detect blacklisted URL, SYN flood attack attempts and ARP cache poisoning attempts.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">C</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Cyber Security</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Networks</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <h3>Bill Up!</h3>
+                <p>A web application created as an invoice and bill management system to help track the status of bills that are owed to or need to be paid by different users or groups.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Flask</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Javascript</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">sqlite</span>
+                </div>
+            </div>
+
+
+                <div class="project-card">
+                <h3>Image Forgery Detection Forensic tools</h3>
+                <p>A series of digital forensics programs that can detect image tampering via image splicing or copy-move forgery and that can identify the source device of a photo. </p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Matlab</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Digital Forensics</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Applied Mathematics</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Cloud-based telephony system</h3>
+                <p>The re-design and implementation of a new telephony system setup through Cisco Webex calling to decomission and replace a legacy PSTN telephony system.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Cisco Webex</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Cloud computing</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Telephony</span>
+
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <h3>Ticketing pipeline</h3>
+                <p> The re-design and implementation of the front and back-end of the global network & infrastructure IT team's online ticketing system, used by customers to raise technical issue or assistance tickets.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">BMC Helix</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Networks</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">IT infrastructure</span>
+                </div>
+            </div>
+
+
+            <div class="project-card">
+                <h3>Robot Navigation & Obstacle Avoidance</h3>
+                <p>A realistic robot simulation using ROS2 programmed to navigate its environment with a specific path and avoid obstacles by processing sensor inputs and giving appropriate control inputs (Markov assumption).</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Robotics</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Probability theory</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">ROS2</span>
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Python</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Text Editor</h3>
+                <p>A basic text editor created from scratch that conducts common writing operations, displays a help menu and basic file operations through the use of dynamic memory allocation.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">C</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Linux</span>
+                </div>
+            </div>
+                    
+
+            <div class="project-card">
+                <h3>Keylogger</h3>
+                <p> A discrete script which records the keystrokes that a user types into the victim machine and saves them to a text file</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Python</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Cyber Security</span>
+                </div>
+            </div>
+
+            
+            <div class="project-card">
+                <h3>Robot Maze</h3>
+                <p>A simple robot simulation that traverses a series of different mazes utilising a variety of navigation methods and algorithmic approaches.</p>
+                <div style="margin-top: 1rem;">
+                    <span style="background: rgba(168, 85, 247, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Java</span>
+                    <span style="background: rgba(139, 92, 246, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; margin-right: 0.5rem;">Linux</span>
+                    <span style="background: rgba(6, 255, 165, 0.2); padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">Maze-solving Algorithms</span>
+
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+    </section>
+    
+    <section id="skills" class="section">
+        <h2>कौशल • Skills</h2>
+        <div class="skills-container">
+
+            <div class="skill-item">
+                <h3 style="color: var(--neon-violet);">Cybersecurity</h3>
+                <p>	Ethical Hacking, Incident Handling, IDS/IPS, Threat Management, SIEM, Digital Forensics, EDR </p>
+            </div>
+
+            <div class="skill-item">
+                <h3 style="color: var(--neon-purple);">Programming</h3>
+                <p>Python, SQL, C, Java, Data Structures, MATLAB, Web Development, GitHub, UX/UI</p>
+            </div>
+
+            <div class="skill-item">
+                <h3 style="color: var(--neon-cyan);">Cloud & Infrastructure</h3>
+                <p>Cloud Security, IAM, Cloud Governance, Linux, Windows, Docker, AWS, GCP, Network Security</p>
+            </div>
+            <div class="skill-item">
+                <h3 style="color: var(--neon-violet);">Communication</h3>
+                <p> Public Speaking, Teamwork, Translation, Technical Report Writing, Teaching</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="blog" class="section">
+        <h2>ब्लॉग • Blog</h2>
+        <div class="blog-posts">
+            <article class="blog-post">
+                <h3>Coming Soon...</h3>
+                <div class="blog-date">TBC</div>
+                <p>Watch this space!</p>
+            </article>
+            
+            
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <div class="social-links">
+            <!-- <a href="#" title="GitHub">GitHub</a> -->
+            <a href="https://www.linkedin.com/in/sascha-bharath-cs/" title="LinkedIn">LinkedIn</a>
+        </div>
+        <p>&copy; Created by Sascha B - 2026</p>
+    </footer>
+    
+    <script>
+        // Add some interactive elements
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(6, 255, 165, 0.8), transparent);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transition: transform 0.1s ease;
+                `;
+                document.body.appendChild(newCursor);
+            }
+            document.querySelector('.cursor').style.left = e.clientX - 10 + 'px';
+            document.querySelector('.cursor').style.top = e.clientY - 10 + 'px';
+        });
+        
+        // Smooth reveal animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.project-card, .skill-item, .blog-post').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
